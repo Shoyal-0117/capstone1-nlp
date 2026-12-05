@@ -1,0 +1,11 @@
+data/
+notebooks/
+*.ipynb
+*.bz2
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+*.png
+tests/
