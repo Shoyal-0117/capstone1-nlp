@@ -223,20 +223,31 @@ Returns the browser UI (HTML page).
 
 ## 10. Project Roadmap
 
-```
-Phase 1 — Data        ✅  Load, parse, subset Amazon Reviews dataset
-Phase 2 — EDA         ✅  Class balance, text length, word frequency analysis
-Phase 3 — Preprocessing ✅  Text cleaning, TF-IDF vectorization, train/val split
-Phase 4 — Modeling    ✅  Train LR + LinearSVC + LightGBM, tune, compare
-Phase 5 — Evaluation  ✅  AUC-ROC, accuracy, F1, confusion matrix, ROC curve
-Phase 6 — Export      ✅  Save model.joblib + vectorizer.joblib
-Phase 7 — Scripts     ✅  train.py + predict.py
-Phase 8 — API         ✅  FastAPI backend + browser UI
-Phase 9 — Testing     ✅  pytest unit tests
-Phase 10 — Docker     ✅  Containerized deployment
-Phase 11 — Docs       ✅  README + project documentation
-Phase 12 — GitHub     ⬜  Push with structured commits
-```
+Phase 1  — Data          ✅  Load, parse, subset Amazon Reviews dataset
+
+Phase 2  — EDA           ✅  Class balance, text length, word frequency analysis
+
+Phase 3  — Preprocessing ✅  Text cleaning, TF-IDF vectorization, train/val split
+
+Phase 4  — Modeling      ✅  Train LR + LinearSVC + LightGBM, tune, compare
+
+Phase 5  — Evaluation    ✅  AUC-ROC, accuracy, F1, confusion matrix, ROC curve
+
+Phase 6  — Export        ✅  Save model.joblib + vectorizer.joblib
+
+Phase 7  — Scripts       ✅  train.py + predict.py
+
+Phase 8  — API           ✅  FastAPI backend + browser UI
+
+Phase 9  — Testing       ✅  pytest unit tests
+
+Phase 10 — Docker        ✅  Containerized deployment
+
+Phase 11 — Cloud         ✅  Deployed on Render
+
+Phase 12 — Docs          ✅  README + project documentation
+
+Phase 13 — GitHub        ✅  https://github.com/Shoyal-0117/capstone1-nlp
 
 ---
 
@@ -256,3 +267,16 @@ Phase 12 — GitHub     ⬜  Push with structured commits
 - Add batch prediction endpoint (`POST /predict/batch`)
 - Deploy to cloud (AWS EC2 / Railway / Render)
 - Add language detection and rejection for non-English input
+
+---
+
+## 13. Deployment
+
+| Property | Value |
+|---|---|
+| Platform | Render |
+| Runtime | Docker |
+| Live URL | https://sentiment-analyzer-jlah.onrender.com |
+| API Docs | https://sentiment-analyzer-jlah.onrender.com/docs |
+| Auto-deploy | Yes — triggers on every push to main |
+| Free tier | Yes — sleeps after inactivity, wakes in ~30s |

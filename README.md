@@ -5,6 +5,8 @@
 A production-ready binary sentiment classifier trained on 100,000 Amazon product reviews.  
 Given any product review text, the model predicts whether the sentiment is **Positive** or **Negative** with a confidence score.
 
+🌐 **Live Demo:** https://sentiment-analyzer-jlah.onrender.com
+
 ---
 
 ## 🎯 Problem Statement
@@ -39,20 +41,23 @@ This system automatically classifies review sentiment at scale, enabling busines
 ```
 capstone1-nlp/
 │
-├── notebook.ipynb       # EDA + model training + evaluation
-├── train.py             # Production training script
-├── predict.py           # Model loading + inference logic
-├── app.py               # FastAPI backend + HTML frontend
+├── notebook.ipynb           # EDA + model training + evaluation
+├── train.py                 # Production training script
+├── predict.py               # Model loading + inference logic
+├── app.py                   # FastAPI backend + HTML frontend
 │
-├── data/                # Dataset (not committed — see below)
+├── data/                    # Dataset (not committed — see below)
 │   └── .gitkeep
 │
-├── models/              # Saved model artifacts
+├── models/                  # Saved model artifacts
 │   ├── model.joblib
 │   └── vectorizer.joblib
 │
 ├── tests/
 │   └── test_predict.py
+│
+├── docs/
+│   └── Project Documentation.md
 │
 ├── requirements.txt
 ├── Dockerfile
@@ -88,7 +93,7 @@ capstone1-nlp/
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/capstone1-nlp.git
+git clone https://github.com/Shoyal-0117/capstone1-nlp.git
 cd capstone1-nlp
 ```
 
@@ -148,12 +153,30 @@ Open: **http://localhost:9696**
 
 ---
 
+## ☁️ Cloud Deployment
+
+**Live URL:** https://sentiment-analyzer-jlah.onrender.com
+
+Deployed on **Render** using Docker.
+
+### Deploy your own instance
+
+1. Fork this repo
+2. Go to https://render.com → New → Web Service
+3. Connect your forked repo
+4. Set runtime to **Docker**
+5. Click **Create Web Service**
+
+Render auto-builds and deploys from the Dockerfile.
+
+---
+
 ## 🌐 API Usage
 
 ### Health check
 
 ```bash
-curl http://localhost:9696/health
+curl https://sentiment-analyzer-jlah.onrender.com/health
 ```
 
 ```json
@@ -163,7 +186,7 @@ curl http://localhost:9696/health
 ### Predict sentiment
 
 ```bash
-curl -X POST http://localhost:9696/predict \
+curl -X POST https://sentiment-analyzer-jlah.onrender.com/predict \
      -H "Content-Type: application/json" \
      -d '{"text": "This product is absolutely amazing!"}'
 ```
@@ -174,6 +197,12 @@ curl -X POST http://localhost:9696/predict \
   "confidence" : 0.9982,
   "label"      : 1
 }
+```
+
+### Interactive API docs
+
+```
+https://sentiment-analyzer-jlah.onrender.com/docs
 ```
 
 ---
@@ -198,13 +227,15 @@ pip install -r requirements.txt
 
 ## ⚠️ Known Limitations
 
-- Trained on Amazon product reviews — may underperform on other domains (tweets, news, etc.)
-- Short or ambiguous reviews (e.g. "it's okay") may produce low-confidence predictions
+- Trained on Amazon product reviews — may underperform on other domains
+- Short or ambiguous reviews may produce low-confidence predictions
 - No multilingual support — English only
+- Free tier on Render sleeps after inactivity — first request may take ~30s to wake
 
 ---
 
 ## 👤 Author
 
 **Shoyal Halder**  
-B.Tech CSE (AI & ML) · ML Zoomcamp 2026
+B.Tech CSE (AI & ML) · ML Zoomcamp 2026  
+GitHub: [@Shoyal-0117](https://github.com/Shoyal-0117)
